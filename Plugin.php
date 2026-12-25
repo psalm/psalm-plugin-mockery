@@ -4,10 +4,18 @@ namespace Psalm\MockeryPlugin;
 
 use SimpleXMLElement;
 use Psalm\Plugin\PluginEntryPointInterface;
+use Psalm\Plugin\PluginFileReads;
+use Psalm\Plugin\PluginFileReadsInterface;
 use Psalm\Plugin\RegistrationInterface;
 
-final class Plugin implements PluginEntryPointInterface
+final class Plugin implements PluginEntryPointInterface, PluginFileReadsInterface
 {
+    #[\Override]
+    public function getFileReads(?SimpleXMLElement $config = null): PluginFileReads
+    {
+        return PluginFileReads::only([]);
+    }
+
     #[\Override]
     public function __invoke(RegistrationInterface $registration, ?SimpleXMLElement $config = null): void
     {

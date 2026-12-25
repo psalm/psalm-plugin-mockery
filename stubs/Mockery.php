@@ -301,8 +301,9 @@ namespace Mockery
     }
 
     /**
-     * we need a docblock here, otherwise Psalm looks into original one,
-     * sees method tag there and starts emitting UndefinedMagicMethod
+     * It forwards every method to the mock, but the "@method" tag of the original class seals its methods
+     *
+     * @psalm-no-seal-methods
      */
     class HigherOrderMessage
     {
@@ -323,10 +324,7 @@ namespace Mockery
     }
 
     /**
-     * we need a docblock here, otherwise Psalm looks into original one, sees
-     * that it extends HigherOrderMessage, looks into original
-     * HigherOrderMessagemethod dockblock, sees method tag there and starts
-     * emitting UndefinedMagicMethod
+     * @psalm-no-seal-methods
      */
     class ExpectsHigherOrderMessage extends HigherOrderMessage
     {
