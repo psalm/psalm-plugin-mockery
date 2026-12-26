@@ -32,9 +32,6 @@ jobs:
               with:
                 composer-options: "--prefer-dist"
 
-            - name: Build codeception helpers
-              run: vendor/bin/codecept build
-
             - name: Run Psalm
               run: vendor/bin/psalm --output-format=github --shepherd
 
@@ -94,4 +91,4 @@ jobs:
               run: vendor/bin/psalm --version
 
             - name: Run tests
-              run: vendor/bin/codecept run -v
+              run: vendor/bin/psalm -c tests/psalm/default/psalm.xml --test
