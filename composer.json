@@ -33,7 +33,10 @@
             "Psalm\\MockeryPlugin\\": [
                 "."
             ]
-        }
+        },
+        "exclude-from-classmap": [
+            "/tests/psalm/"
+        ]
     },
     "config": {
         "allow-plugins": {
