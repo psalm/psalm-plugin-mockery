@@ -10,8 +10,6 @@
 
     <!-- Paths to check -->
     <file>Plugin.php</file>
-    <file>tests/_support/Helper</file>
-    <file>tests/_support/AcceptanceTester.php</file>
     <file>Hooks</file>
     <file>stubs</file>
 
