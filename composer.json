@@ -29,12 +29,6 @@
     "conflict": {
         "mockery/mockery": "<1.0"
     },
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/psalm/psalm-tester"
-        }
-    ],
     "autoload": {
         "psr-4": {
             "Psalm\\MockeryPlugin\\": [
