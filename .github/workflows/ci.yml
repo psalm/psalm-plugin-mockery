@@ -91,4 +91,4 @@ jobs:
               run: vendor/bin/psalm --version
 
             - name: Run tests
-              run: vendor/bin/psalm -c tests/psalm/default/psalm.xml --test
+              run: composer exec -- psalm-tester run
