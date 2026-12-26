@@ -278,6 +278,22 @@ namespace Mockery
         }
 
         /**
+         * @param mixed ...$args
+         * @return static
+         */
+        public function andReturns(...$args)
+        {
+        }
+
+        /**
+         * @param callable ...$args
+         * @return static
+         */
+        public function andReturnUsing(...$args)
+        {
+        }
+
+        /**
          * Expected argument setter for the expectation
          *
          * @param mixed ...$args

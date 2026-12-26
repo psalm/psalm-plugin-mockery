@@ -32,9 +32,6 @@ jobs:
               with:
                 composer-options: "--prefer-dist"
 
-            - name: Build codeception helpers
-              run: vendor/bin/codecept build
-
             - name: Run Psalm
               run: vendor/bin/psalm --output-format=github --shepherd
 
@@ -62,7 +59,7 @@ jobs:
               run: vendor/bin/phpcs --report=checkstyle -q --parallel=1 | cs2pr
 
     tests:
-        name: Test on ${{matrix.php}} - ${{matrix.deps}} deps
+        name: Test on ${{matrix.php}} - ${{matrix.deps}} deps${{ matrix.mockery && format(', Mockery {0}', matrix.mockery) }}
         runs-on: ubuntu-latest
         strategy:
             matrix:
@@ -72,6 +69,12 @@ jobs:
                 exclude:
                   - php: 8.4
                     deps: lowest
+
+                # The docblocks of Mockery 1.1.0 to 1.3.1 declare "mixed[] ...$args" for single values
+                include:
+                  - php: '8.3'
+                    deps: 'highest'
+                    mockery: '1.2.4'
             fail-fast: false
         steps:
             - name: Checkout
@@ -86,6 +89,10 @@ jobs:
               env:
                   fail-fast: true
 
+            - name: Pin Mockery
+              if: ${{ matrix.mockery }}
+              run: composer require --dev --no-update "mockery/mockery:${{ matrix.mockery }}"
+
             - uses: ramsey/composer-install@v4
               with:
                 dependency-versions: ${{ matrix.deps }}
@@ -94,4 +101,4 @@ jobs:
               run: vendor/bin/psalm --version
 
             - name: Run tests
-              run: vendor/bin/codecept run -v
+              run: vendor/bin/psalm -c tests/psalm/default/psalm.xml --test
