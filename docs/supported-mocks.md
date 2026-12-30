@@ -94,27 +94,55 @@ $spy->shouldNotHaveReceived('send', ['b']);
 
 ## Properties
 
-A property typed only as `MockInterface` loses the mocked class. Use an intersection type:
+When a test sets expectations on a mock in a property and also uses it as the mocked class, declare the property as `Mailer&MockInterface`. Psalm does not take the type of a property from the assignment in `setUp()`.
 
 ```php
 use Mockery\MockInterface;
+use PHPUnit\Framework\TestCase;
 
-final class SignupTest
+final class SignupTest extends TestCase
 {
     private Mailer&MockInterface $mailer;
 
-    public function __construct()
+    #[\Override]
+    protected function setUp(): void
     {
         $this->mailer = Mockery::mock(Mailer::class);
     }
 
     public function testSend(): void
     {
-        $this->mailer->allows()->send('a')->andReturns(true);
+        $this->mailer->shouldReceive('send');
         notify($this->mailer);
     }
 }
 ```
+
+If the native type has to stay `Mailer`, put the intersection in a docblock:
+
+```php
+/** @var Mailer&MockInterface */
+private Mailer $mailer;
+```
+
+If another tool needs `@var Mailer|MockInterface`, keep it and add `@psalm-var` below it:
+
+```php
+/**
+ * @var Mailer|MockInterface
+ * @psalm-var Mailer&MockInterface
+ */
+private $mailer;
+```
+
+Other declarations give errors. This is what Psalm reports at errorLevel 1 when a test calls `shouldReceive()`, `allows()` and `expects()` on the property and passes it to `notify()`:
+
+| Declared type | Issues | Why |
+| --- | --- | --- |
+| none | `MissingPropertyType`, `MixedMethodCall` on the three calls, `MixedArgument` on `notify()` | Psalm does not know the type |
+| `Mailer` | `UndefinedInterfaceMethod` on the three calls (`UndefinedMethod` if `Mailer` is a class) | The property may hold a real `Mailer`, so `shouldReceive()` may crash |
+| `MockInterface` | `InvalidArgument` on `notify()` | The type does not say which class is mocked |
+| `Mailer\|MockInterface` | `PossiblyUndefinedMethod` on the three calls, `PossiblyInvalidArgument` on `notify()`, only at errorLevel 3 and stricter | The type accepts either one but does not promise both |
 
 ## Limits
 
