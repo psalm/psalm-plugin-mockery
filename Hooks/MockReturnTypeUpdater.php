@@ -65,17 +65,23 @@ final class MockReturnTypeUpdater implements AfterMethodCallAnalysisInterface
 
             if ($fq_class_name) {
                 // Psalm keeps no class storage under a name made by class_alias()
-                $fq_class_name = $event->getCodebase()->classlikes->getUnAliasedName(ltrim($fq_class_name, '\\'));
+                $mocked_types = [new Type\Atomic\TNamedObject(
+                    $event->getCodebase()->classlikes->getUnAliasedName(ltrim($fq_class_name, '\\')),
+                )];
+            } else {
+                $mocked_types = self::getTypesOfMockedObject($event, $first_arg);
+            }
 
+            if ($mocked_types) {
                 foreach ($return_type_candidate->getAtomicTypes() as $return_atomic_type) {
                     if ($return_atomic_type instanceof Type\Atomic\TNamedObject) {
                         $new_return_type = $return_type_candidate->getBuilder();
                         $new_return_type->removeType($return_atomic_type->getId());
 
-                        $return_atomic_type = $return_atomic_type
-                            ->setValue('Mockery\MockInterface')
-                            ->addIntersectionType(new Type\Atomic\TNamedObject($fq_class_name))
-                        ;
+                        $return_atomic_type = $return_atomic_type->setValue('Mockery\MockInterface');
+                        foreach ($mocked_types as $mocked_type) {
+                            $return_atomic_type = $return_atomic_type->addIntersectionType($mocked_type);
+                        }
 
                         $event->setReturnTypeCandidate($new_return_type->addType($return_atomic_type)->freeze());
                         break;
@@ -83,6 +89,45 @@ final class MockReturnTypeUpdater implements AfterMethodCallAnalysisInterface
                 }
             }
         }
+    }
+
+    /**
+     * The types that a mock of an object has besides MockInterface, more than one for an object with an intersection
+     * type
+     *
+     * @return list<
+     *     Type\Atomic\TCallableObject
+     *     |Type\Atomic\TIterable
+     *     |Type\Atomic\TNamedObject
+     *     |Type\Atomic\TObjectWithProperties
+     *     |Type\Atomic\TTemplateParam
+     * >
+     */
+    private static function getTypesOfMockedObject(
+        AfterMethodCallAnalysisEvent $event,
+        PhpParser\Node\Expr $object
+    ): array {
+        $type = $event->getStatementsSource()->getNodeTypeProvider()->getType($object);
+
+        if ($type === null || count($type->getAtomicTypes()) !== 1) {
+            return [];
+        }
+
+        $object_type = $type->getSingleAtomic();
+        $storage_provider = $event->getCodebase()->classlike_storage_provider;
+
+        if (!$object_type instanceof Type\Atomic\TNamedObject || !$storage_provider->has($object_type->value)) {
+            return [];
+        }
+
+        $storage = $storage_provider->get($object_type->value);
+
+        // The mock can't extend such a class (a closure is one too), so it only forwards the calls to the object
+        if ($storage->is_enum || ($storage->final && !$storage->final_from_docblock)) {
+            return [];
+        }
+
+        return [$object_type->setIntersectionTypes([]), ...array_values($object_type->getIntersectionTypes())];
     }
 
     /**

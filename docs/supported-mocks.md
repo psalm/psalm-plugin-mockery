@@ -53,6 +53,7 @@ tick(Mockery::mock(Clock::class, [5]));
 tick(Mockery::mock(Clock::class)->makePartial());
 tick(Mockery::mock(Clock::class . '[now]', [5]));
 tick(Mockery::mock('Clock[now]'));
+tick(Mockery::mock(new Clock(5)));
 ```
 
 The `alias:` and `overload:` forms have the same type. Mockery creates the class itself, so the real `Clock` must not be loaded yet, for example in a separate test process:
@@ -161,7 +162,7 @@ record($both);
 
 ### Class not written in the call
 
-`Mockery::mock($object)`, `Mockery::mock($className)`, `Mockery::namedMock()` and `Mockery::getContainer()->mock()` stay a plain `MockInterface`. Write `Mailer::class` in a `mock()` call where you can, or declare the type:
+`Mockery::mock($className)`, `Mockery::namedMock()` and `Mockery::getContainer()->mock()` stay a plain `MockInterface`. Write `Mailer::class` in a `mock()` call where you can, or declare the type:
 
 ```php
 use Mockery\MockInterface;
@@ -170,6 +171,10 @@ use Mockery\MockInterface;
 $named = Mockery::namedMock('NamedMailer', Mailer::class);
 notify($named);
 ```
+
+### Objects of final classes
+
+`Mockery::mock($object)` has the class of the object, but not when the class is final or an enum. Mockery can't extend such a class, so the mock is a plain `MockInterface` in PHP too.
 
 ### `shouldReceive()->send()`
 
