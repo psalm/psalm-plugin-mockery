@@ -195,13 +195,3 @@ $mailer->allows('sned');
 $mailer->expects()->sned('a');
 $mailer->shouldReceive('send')->andReturn('yes');
 ```
-
-### Mockery before 1.6.13
-
-Older releases describe some of their methods less precisely, so correct code can give errors:
-
-* The result of `shouldIgnoreMissing()` may lose the mocked class. Call it in a separate statement and pass the variable.
-* `with()`, `once()` and other calls after `shouldHaveReceived('send')` may give `MixedMethodCall` or `UndefinedInterfaceMethod`.
-* Mockery 1.3.3 and older: the second argument of `shouldNotHaveReceived()` gives `InvalidArgument`.
-
-Mockery 1.6.13 and newer do not have these problems.
