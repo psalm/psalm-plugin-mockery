@@ -1,0 +1,17 @@
+<?php // Alias class mocking is recognized
+
+namespace MockReturn\AliasClassMocking;
+
+use Mockery;
+use Mockery\MockInterface;
+
+use function Psalm\Testing\assertType;
+
+/** @psalm-immutable */
+final class User
+{
+}
+
+$user = Mockery::mock('alias:MockReturn\AliasClassMocking\User');
+assertType('MockInterface&User', $user);
+$_user = $user->shouldReceive('someMethod');

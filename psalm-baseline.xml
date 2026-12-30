@@ -10,14 +10,4 @@
       <code><![CDATA[Plugin]]></code>
     </UnusedClass>
   </file>
-  <file src="tests/_support/AcceptanceTester.php">
-    <UnusedClass>
-      <code><![CDATA[AcceptanceTester]]></code>
-    </UnusedClass>
-  </file>
-  <file src="tests/_support/Helper/Acceptance.php">
-    <UnusedClass>
-      <code><![CDATA[Acceptance]]></code>
-    </UnusedClass>
-  </file>
 </files>
