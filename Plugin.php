@@ -8,6 +8,7 @@ use Psalm\Plugin\PluginFileReads;
 use Psalm\Plugin\PluginFileReadsInterface;
 use Psalm\Plugin\RegistrationInterface;
 
+// trial of the ecosystem diff on a pull request from a fork, not for merging
 final class Plugin implements PluginEntryPointInterface, PluginFileReadsInterface
 {
     #[\Override]
