@@ -31,7 +31,7 @@ final class Signup
 }
 
 $mailer = Mockery::mock(Mailer::class);
-$mailer->shouldReceive('send')->once();
+$mailer->shouldReceive('send');
 
 $signup = new Signup($mailer);
 $mailer->sned('jane@example.com');

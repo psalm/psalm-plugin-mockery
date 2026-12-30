@@ -8,6 +8,8 @@ The examples use these types:
 interface Mailer
 {
     public function send(string $to): bool;
+
+    public function close(): void;
 }
 
 interface Logger
@@ -51,30 +53,43 @@ tick(Mockery::mock(Clock::class, [5]));
 tick(Mockery::mock(Clock::class)->makePartial());
 tick(Mockery::mock(Clock::class . '[now]', [5]));
 tick(Mockery::mock('Clock[now]'));
-tick(Mockery::mock('alias:Clock'));
-tick(Mockery::mock('overload:Clock'));
+```
+
+The `alias:` and `overload:` forms have the same type. Mockery creates the class itself, so the real `Clock` must not be loaded yet, for example in a separate test process:
+
+```php
+tick(Mockery::mock('alias:Clock')); // or 'overload:Clock'
 ```
 
 ## Expectation styles
 
 ```php
 $mailer = Mockery::mock(Mailer::class);
-
-$mailer->shouldReceive('send')->once()->with('a')->andReturn(true);
-$mailer->shouldReceive('send')->times(2)->andReturnUsing(fn (string $to): bool => true);
-$mailer->shouldReceive('send')->andThrow(new RuntimeException());
-$mailer->shouldReceive('send')->andReturn(true)->shouldReceive('log');
-$mailer->shouldNotReceive('send');
-
 $mailer->allows('send')->with('a')->andReturns(true);
-$mailer->allows()->send('a')->andReturns(true);
-$mailer->expects('send')->with('a')->andReturns(true);
-$mailer->expects()->send('a')->andReturns(true);
+$mailer->allows()->send('b')->andReturns(true);
+$mailer->shouldReceive('send')->andReturnUsing(fn (string $to): bool => true);
+$mailer->shouldReceive('send')->andThrow(new RuntimeException());
+$mailer->shouldReceive('send')->andReturn(true)->shouldReceive('close');
 notify($mailer->allows(['send' => true]));
 
+$mailer = Mockery::mock(Mailer::class);
+$mailer->shouldReceive('send')->once()->with('a')->andReturn(true);
+$mailer->shouldReceive('send')->times(2)->with('b')->andReturn(true);
+$mailer->expects('send')->with('c')->andReturns(true);
+$mailer->expects()->send('d')->andReturns(true);
+$mailer->send('a');
+$mailer->send('b');
+$mailer->send('b');
+$mailer->send('c');
+$mailer->send('d');
+
+$mailer = Mockery::mock(Mailer::class);
+$mailer->shouldNotReceive('send');
+
 $spy = Mockery::spy(Mailer::class);
+$spy->send('a');
 $spy->shouldHaveReceived('send')->with('a')->once();
-$spy->shouldNotHaveReceived('send');
+$spy->shouldNotHaveReceived('send', ['b']);
 ```
 
 ## Properties

@@ -40,11 +40,13 @@ Then run `vendor/bin/psalm-plugin enable psalm/plugin-mockery`, or add this insi
 
 | Plugin | PHP | Psalm | Mockery |
 |---|---|---|---|
-| 1.4.0 | 8.2+ | 7.49+ | 1.x |
-| 1.3.0 to 1.3.4 | 8.1+ | 7 | 1.x |
-| 1.2.1 | 8.1+ | 5, 6, 7 | 1.x |
-| 1.2.0 | 8.1+ | 5, 6 | 1.x |
-| 1.0.0 to 1.1.0 | 7.4 to 8.2 | 5 | 1.x |
+| 1.4.0 | 8.2.27+, 8.3.16+, 8.4.3+ | 7.49+ | 1.x |
+| 1.3.3 to 1.3.4 | 8.2.27+, 8.3.16+, 8.4.3+ | 7.0+ | 1.x |
+| 1.3.2 | 8.2.27+, 8.3.16+, 8.4.3+ | 7.0 to 7.11 | 1.x |
+| 1.2.0 to 1.2.1 | 8.1 to 8.5 | 5, 6 | 1.x |
+| 1.0.0 to 1.1.0 | 7.4 to 8.3 | 5 | 1.x |
+
+Psalm 7 requires this plugin, so Composer picks its version for you.
 
 Older releases are on [Packagist](https://packagist.org/packages/psalm/plugin-mockery).
 
