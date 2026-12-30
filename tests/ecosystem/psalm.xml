@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+    The config of every project of the ecosystem diff, copied into its root.
+
+    Only test code is analysed, because that is where Mockery is used. A project with its tests in another directory
+    sets `dirs` in apps.yml.
+
+    Psalm loads its other bundled plugins (PHPUnit, Laravel and so on) by itself when a project uses the library. That
+    stays on, because users run this plugin the same way. Psalm does not load this plugin a second time.
+-->
+<psalm errorLevel="1" xmlns="https://getpsalm.org/schema/config">
+    <projectFiles allowMissingFiles="true">
+        <directory name="tests" />
+        <ignoreFiles allowMissingFiles="true">
+            <directory name="vendor" />
+        </ignoreFiles>
+    </projectFiles>
+    <plugins>
+        <pluginClass class="Psalm\MockeryPlugin\Plugin" />
+    </plugins>
+</psalm>
