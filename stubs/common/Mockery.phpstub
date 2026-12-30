@@ -83,6 +83,24 @@ namespace Mockery
         public function shouldAllowMockingProtectedMethods()
         {
         }
+
+        /**
+         * @param string|null $method
+         * @param array|\Closure|null $args
+         * @return ($method is null ? HigherOrderMessage : VerificationDirector)
+         */
+        public function shouldHaveReceived($method = null, $args = null)
+        {
+        }
+
+        /**
+         * @param string|null $method
+         * @param array|\Closure|null $args
+         * @return ($method is null ? HigherOrderMessage : void)
+         */
+        public function shouldNotHaveReceived($method = null, $args = null)
+        {
+        }
     }
 
     /**
@@ -130,6 +148,20 @@ namespace Mockery
          * @return ($something is string ? ExpectationInterface : ($something is list{} ? HigherOrderMessage : static))
          */
         public function allows($something = []);
+
+        /**
+         * @param string|null $method
+         * @param array|\Closure|null $args
+         * @return ($method is null ? HigherOrderMessage : VerificationDirector)
+         */
+        public function shouldHaveReceived($method = null, $args = null);
+
+        /**
+         * @param string|null $method
+         * @param array|\Closure|null $args
+         * @return ($method is null ? HigherOrderMessage : void)
+         */
+        public function shouldNotHaveReceived($method = null, $args = null);
     }
 
     /**

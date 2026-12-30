@@ -1,0 +1,130 @@
+<?php
+
+// phpcs:disable PSR1.Classes.ClassDeclaration.MultipleClasses
+
+namespace Mockery
+{
+    class Mock implements MockInterface
+    {
+        /**
+         * @param mixed $returnValue
+         * @return static
+         */
+        public function shouldIgnoreMissing($returnValue = null)
+        {
+        }
+
+        /**
+         * @return VerificationDirector
+         */
+        public function shouldHaveBeenCalled()
+        {
+        }
+
+        /**
+         * @return void
+         */
+        public function shouldNotHaveBeenCalled(?array $args = null)
+        {
+        }
+    }
+
+    interface MockInterface
+    {
+        /**
+         * @param mixed $returnValue
+         * @return static
+         */
+        public function shouldIgnoreMissing($returnValue = null);
+
+        /**
+         * @return VerificationDirector
+         */
+        public function shouldHaveBeenCalled();
+
+        /**
+         * @return void
+         */
+        public function shouldNotHaveBeenCalled(?array $args = null);
+    }
+
+    class VerificationDirector
+    {
+        /**
+         * @return self
+         */
+        public function atLeast()
+        {
+        }
+
+        /**
+         * @return self
+         */
+        public function atMost()
+        {
+        }
+
+        /**
+         * @param int $minimum
+         * @param int $maximum
+         * @return self
+         */
+        public function between($minimum, $maximum)
+        {
+        }
+
+        /**
+         * @return self
+         */
+        public function once()
+        {
+        }
+
+        /**
+         * @param int|null $limit
+         * @return self
+         */
+        public function times($limit = null)
+        {
+        }
+
+        /**
+         * @return self
+         */
+        public function twice()
+        {
+        }
+
+        /**
+         * @param mixed ...$args
+         * @return self
+         */
+        public function with(...$args)
+        {
+        }
+
+        /**
+         * @return self
+         */
+        public function withAnyArgs()
+        {
+        }
+
+        /**
+         * @param array|\Closure $args
+         * @return self
+         */
+        public function withArgs($args)
+        {
+        }
+
+        /**
+         * @return self
+         */
+        public function withNoArgs()
+        {
+        }
+    }
+}
+
+// phpcs:enable
