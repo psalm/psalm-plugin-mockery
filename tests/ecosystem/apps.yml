@@ -1,0 +1,65 @@
+# Real projects that the ecosystem diff analyses with the plugin of the base and of the head of a pull request.
+# Fields: https://github.com/psalm/ecosystem-diff#appsyml
+#
+# A project belongs in `default` only while it reacts to changes of the plugin that the others do not show, and while
+# `run --self-check`, repeated under load, never shows a difference.
+base_branch: master
+php: "8.5"
+# Psalm itself requires `psalm/plugin-mockery`, so Composer has to see the checkout as a version that satisfies it.
+plugin_version: 1.x-dev
+# As many threads as the runners of GitHub have cores.
+psalm_args: --threads=4
+
+groups:
+  default: Runs on every pull request that changes the plugin
+  laravel: Laravel applications, on request
+
+apps:
+  - name: reli-prof
+    repo: https://github.com/reliforp/reli-prof
+    ref: "9efd93ba38d4c211a00c05bd3c642a1dcabf40eb"
+    groups: [default]
+    # The phar of Psalm 6 cannot be installed next to vimeo/psalm.
+    before_install: composer remove --dev --no-update psalm/phar
+    why: "profiler with the most allows() and expects() calls, with and without a method name"
+
+  - name: reli-prof-old-mockery
+    repo: https://github.com/reliforp/reli-prof
+    ref: "9efd93ba38d4c211a00c05bd3c642a1dcabf40eb"
+    groups: [default]
+    # Mockery 1.1.0 to 1.3.1 has wrong docblocks that the stubs correct. No active project was found that still uses
+    # such a version and has these calls, so this one is set back to it.
+    before_install: >-
+      composer remove --dev --no-update psalm/phar &&
+      composer require --dev --no-update mockery/mockery:1.3.1
+    why: "the same tests with Mockery 1.3.1: andReturns() and andReturnUsing()"
+
+  - name: easy-sms
+    repo: https://github.com/overtrue/easy-sms
+    ref: "eb2c6582cf39cc29e71773315f6c3c91eed290ce"
+    groups: [default]
+    # PHPUnit 9 and 10 cannot be installed next to Psalm 7 (it requires psalm/plugin-phpunit, which conflicts with them).
+    before_install: &phpunit-11 composer require --dev --no-update phpunit/phpunit:^11.5
+    why: "partial mocks like Foo::class.'[bar]', and the return types of shouldReceive() and makePartial()"
+
+  - name: uuid
+    repo: https://github.com/ramsey/uuid
+    ref: "4a2758907b83ea7f801b231db95e8745ca2808df"
+    groups: [default]
+    before_install: *phpunit-11
+    why: "mocks by class constant and by class name in a string, allows() and expects() without a method name"
+
+  - name: stepup-saml
+    repo: https://github.com/OpenConext/Stepup-saml-bundle
+    ref: "0d24241b8a042fc98906be5c04f23fc5fdd2782d"
+    groups: [default]
+    dirs: ["src/Tests"]
+    why: "small bundle with few issues of its own, so every new issue is easy to read: mocks as arguments and in typed properties"
+
+  - name: koel
+    repo: https://github.com/koel/koel
+    ref: "200b8a81cc633cf5d4cab5bc14d723e9342a4eac"
+    groups: [laravel]
+    # Its Composer scripts start artisan before there is a vendor directory.
+    before_install: composer config --unset scripts
+    why: "application with spies and expects() with a method name, analysed together with the Laravel plugin"
