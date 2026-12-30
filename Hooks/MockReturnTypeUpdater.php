@@ -64,6 +64,9 @@ final class MockReturnTypeUpdater implements AfterMethodCallAnalysisInterface
             }
 
             if ($fq_class_name) {
+                // Psalm keeps no class storage under a name made by class_alias()
+                $fq_class_name = $event->getCodebase()->classlikes->getUnAliasedName(ltrim($fq_class_name, '\\'));
+
                 foreach ($return_type_candidate->getAtomicTypes() as $return_atomic_type) {
                     if ($return_atomic_type instanceof Type\Atomic\TNamedObject) {
                         $new_return_type = $return_type_candidate->getBuilder();
