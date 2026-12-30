@@ -36,6 +36,7 @@
             ]
         },
         "exclude-from-classmap": [
+            "/stubs/",
             "/tests/psalm/"
         ]
     },
