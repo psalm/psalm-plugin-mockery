@@ -64,7 +64,7 @@ namespace Mockery
          *
          * @param mixed ...$methodNames one or many methods that are expected to be called in this mock
          *
-         * @return \Mockery\ExpectationInterface&static
+         * @return \Mockery\ExpectationInterface<static>
          */
         public function shouldReceive(...$methodNames)
         {
@@ -114,13 +114,13 @@ namespace Mockery
          *
          * @param mixed ...$methodNames one or many methods that are expected to be called in this mock
          *
-         * @return ExpectationInterface&static
+         * @return ExpectationInterface<static>
          */
         public function shouldReceive(...$methodNames);
 
         /**
          * @param mixed $something
-         * @return ($something is string ? ExpectationInterface : ExpectsHigherOrderMessage)
+         * @return ($something is string ? ExpectationInterface<static> : ExpectsHigherOrderMessage)
          */
         public function expects($something = null);
 
@@ -129,7 +129,7 @@ namespace Mockery
          *
          * @param mixed ...$methodNames one or many methods that are expected to be called in this mock
          *
-         * @return ExpectationInterface&static
+         * @return ExpectationInterface<static>
          */
         public function shouldNotReceive(...$methodNames);
 
@@ -145,7 +145,11 @@ namespace Mockery
 
         /**
          * @param mixed $something
-         * @return ($something is string ? ExpectationInterface : ($something is list{} ? HigherOrderMessage : static))
+         * @return (
+         *     $something is string
+         *     ? ExpectationInterface<static>
+         *     : ($something is list{} ? HigherOrderMessage : static)
+         * )
          */
         public function allows($something = []);
 
@@ -165,6 +169,10 @@ namespace Mockery
     }
 
     /**
+     * TMock is what getMock() returns. An expectation is not a mock: "&static" would let methods of the mocked class,
+     * such as with(), hide those of the expectation.
+     *
+     * @template-covariant TMock of object = MockInterface
      * @mixin \Mockery\Expectation
      */
     interface ExpectationInterface
@@ -286,9 +294,23 @@ namespace Mockery
         public function withAnyArgs();
 
         /**
-         * @return static
+         * @return TMock
          */
         public function getMock();
+
+        /**
+         * Expects a call of another method of the same mock
+         *
+         * @param mixed ...$methodNames
+         * @return static
+         */
+        public function shouldReceive(...$methodNames);
+
+        /**
+         * @param mixed ...$methodNames
+         * @return static
+         */
+        public function shouldNotReceive(...$methodNames);
 
         /**
          * Flag this expectation as calling the original class method with the
