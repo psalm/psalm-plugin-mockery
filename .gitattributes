@@ -5,4 +5,5 @@
 /phpcs.xml.dist export-ignore
 /psalm.xml.dist export-ignore
 /README.md export-ignore
+/CONTRIBUTING.md export-ignore
 /.github export-ignore
