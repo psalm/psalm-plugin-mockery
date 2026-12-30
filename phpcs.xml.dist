@@ -7,6 +7,7 @@
     <!-- display progress -->
     <arg value="p"/>
     <arg name="colors"/>
+    <arg name="extensions" value="php,phpstub/php"/>
 
     <!-- Paths to check -->
     <file>Plugin.php</file>

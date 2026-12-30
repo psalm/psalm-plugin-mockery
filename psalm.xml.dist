@@ -10,7 +10,6 @@
         <directory name="." />
         <ignoreFiles>
             <directory name="vendor" />
-            <directory name="stubs" />
             <directory name="tests" />
         </ignoreFiles>
     </projectFiles>
