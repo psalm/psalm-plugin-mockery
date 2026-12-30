@@ -19,11 +19,11 @@ final class Plugin implements PluginEntryPointInterface, PluginFileReadsInterfac
     #[\Override]
     public function __invoke(RegistrationInterface $registration, ?SimpleXMLElement $config = null): void
     {
-        $registration->addStubFile(__DIR__ . '/stubs/Mockery.phpstub');
+        $registration->addStubFile(__DIR__ . '/stubs/common/Mockery.phpstub');
 
         // Mockery 1.6.13 corrected the docblocks of these methods
         if (VersionUtils::packageVersionIs('mockery/mockery', '<', '1.6.13')) {
-            $registration->addStubFile(__DIR__ . '/stubs/Mockery/SpyVerification.phpstub');
+            $registration->addStubFile(__DIR__ . '/stubs/before-1.6.13/SpyVerification.phpstub');
         }
 
         $this->loadPhpUnitIntegration($registration);
@@ -45,12 +45,12 @@ final class Plugin implements PluginEntryPointInterface, PluginFileReadsInterfac
                 && version_compare(\PHPUnit\Runner\Version::id(), '8.0.0', '<')
             )
         ) {
-            $registration->addStubFile(__DIR__ . '/stubs/Mockery/AssertPostConditionsV7.phpstub');
+            $registration->addStubFile(__DIR__ . '/stubs/before-1.4/AssertPostConditionsV7.phpstub');
         } elseif (
             class_exists('\PHPUnit\Runner\Version')
             && version_compare(\PHPUnit\Runner\Version::id(), '8.0.0', '>=')
         ) {
-            $registration->addStubFile(__DIR__ . '/stubs/Mockery/AssertPostConditionsV8.phpstub');
+            $registration->addStubFile(__DIR__ . '/stubs/before-1.4/AssertPostConditionsV8.phpstub');
         }
     }
 }
