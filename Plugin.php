@@ -21,6 +21,11 @@ final class Plugin implements PluginEntryPointInterface, PluginFileReadsInterfac
     {
         $registration->addStubFile(__DIR__ . '/stubs/Mockery.phpstub');
 
+        // Mockery 1.6.13 corrected the docblocks of these methods
+        if (VersionUtils::packageVersionIs('mockery/mockery', '<', '1.6.13')) {
+            $registration->addStubFile(__DIR__ . '/stubs/Mockery/SpyVerification.phpstub');
+        }
+
         $this->loadPhpUnitIntegration($registration);
 
         require_once __DIR__ . '/Hooks/MockReturnTypeUpdater.php';

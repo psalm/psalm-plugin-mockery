@@ -85,14 +85,6 @@ namespace Mockery
         }
 
         /**
-         * @param mixed $returnValue
-         * @return static
-         */
-        public function shouldIgnoreMissing($returnValue = null)
-        {
-        }
-
-        /**
          * @param string|null $method
          * @param array|\Closure|null $args
          * @return ($method is null ? HigherOrderMessage : VerificationDirector)
@@ -107,20 +99,6 @@ namespace Mockery
          * @return ($method is null ? HigherOrderMessage : void)
          */
         public function shouldNotHaveReceived($method = null, $args = null)
-        {
-        }
-
-        /**
-         * @return VerificationDirector
-         */
-        public function shouldHaveBeenCalled()
-        {
-        }
-
-        /**
-         * @return void
-         */
-        public function shouldNotHaveBeenCalled(?array $args = null)
         {
         }
     }
@@ -172,12 +150,6 @@ namespace Mockery
         public function allows($something = []);
 
         /**
-         * @param mixed $returnValue
-         * @return static
-         */
-        public function shouldIgnoreMissing($returnValue = null);
-
-        /**
          * @param string|null $method
          * @param array|\Closure|null $args
          * @return ($method is null ? HigherOrderMessage : VerificationDirector)
@@ -190,16 +162,6 @@ namespace Mockery
          * @return ($method is null ? HigherOrderMessage : void)
          */
         public function shouldNotHaveReceived($method = null, $args = null);
-
-        /**
-         * @return VerificationDirector
-         */
-        public function shouldHaveBeenCalled();
-
-        /**
-         * @return void
-         */
-        public function shouldNotHaveBeenCalled(?array $args = null);
     }
 
     /**
@@ -382,84 +344,6 @@ namespace Mockery
          * @return static
          */
         public function withArgs($argsOrClosure)
-        {
-        }
-    }
-
-    class VerificationDirector
-    {
-        /**
-         * @return self
-         */
-        public function atLeast()
-        {
-        }
-
-        /**
-         * @return self
-         */
-        public function atMost()
-        {
-        }
-
-        /**
-         * @param int $minimum
-         * @param int $maximum
-         * @return self
-         */
-        public function between($minimum, $maximum)
-        {
-        }
-
-        /**
-         * @return self
-         */
-        public function once()
-        {
-        }
-
-        /**
-         * @param int|null $limit
-         * @return self
-         */
-        public function times($limit = null)
-        {
-        }
-
-        /**
-         * @return self
-         */
-        public function twice()
-        {
-        }
-
-        /**
-         * @param mixed ...$args
-         * @return self
-         */
-        public function with(...$args)
-        {
-        }
-
-        /**
-         * @return self
-         */
-        public function withAnyArgs()
-        {
-        }
-
-        /**
-         * @param array|\Closure $args
-         * @return self
-         */
-        public function withArgs($args)
-        {
-        }
-
-        /**
-         * @return self
-         */
-        public function withNoArgs()
         {
         }
     }
