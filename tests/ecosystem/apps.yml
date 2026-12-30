@@ -60,6 +60,9 @@ apps:
     repo: https://github.com/koel/koel
     ref: "200b8a81cc633cf5d4cab5bc14d723e9342a4eac"
     groups: [laravel]
-    # Its Composer scripts start artisan before there is a vendor directory.
-    before_install: composer config --unset scripts
+    # Its Composer scripts start artisan before there is a vendor directory. It also gets a package from a fork: with
+    # the type `vcs` Composer asks the API of GitHub, which refuses many requests without a token, and the job has none.
+    before_install: >-
+      composer config --unset scripts &&
+      sed -i.bak 's/"type": "vcs"/"type": "git"/' composer.json
     why: "application with spies and expects() with a method name, analysed together with the Laravel plugin"
